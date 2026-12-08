@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b14">
+  <meta name="description" content="Мои задачи — планируй, выполняй, достигай целей.">
+  <title>Мои задачи — To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#"><span class="logo">✓</span> To-Do <b>List</b></a>
+    <p class="nav-caption">РАБОЧЕЕ ПРОСТРАНСТВО</p>
+    <nav aria-label="Фильтры задач">
+      <button class="nav active" data-filter="all"><span>▦</span>Все задачи<b id="allCount">0</b></button>
+      <button class="nav" data-filter="active"><span>◷</span>Активные<b id="activeCount">0</b></button>
+      <button class="nav" data-filter="completed"><span>✓</span>Выполненные<b id="doneCount">0</b></button>
+    </nav>
+    <div class="sidebar-note">◷　 Маленькие шаги<br><small>　　приводят к большим целям</small></div>
+    <small class="side-foot">Твои задачи. Твой темп.</small>
+  </aside>
+
+  <main class="main">
+    <header>
+      <span>Рабочее пространство　/　<b>Мои задачи</b></span>
+      <button id="theme" type="button">☼　Тёмная тема</button>
+    </header>
+
+    <section class="content">
+      <div class="eyebrow">● ТВОЁ ПРОСТРАНСТВО ДЛЯ РОСТА</div>
+      <div class="title-row">
+        <div>
+          <h1>Мои задачи<span>.</span></h1>
+          <p>Планируй, выполняй, достигай целей ✨</p>
+        </div>
+        <time id="today"></time>
+      </div>
+
+      <div class="stats">
+        <article><small>ВСЕГО</small><strong id="total">0</strong><label>Всего задач</label></article>
+        <article><small>В ПРОЦЕССЕ</small><strong id="active">0</strong><label>Активные задачи</label></article>
+        <article><small>ГОТОВО</small><strong id="completed">0</strong><label>Выполненные задачи</label></article>
+      </div>
+
+      <div class="section-title">
+        <div><small>ТВОЙ ПЛАН</small><h2>Список задач</h2></div>
+        <span>Сегодня</span>
+      </div>
+
+      <form id="form">
+        <span class="plus">＋</span>
+        <input id="input" placeholder="Добавить новую задачу..." maxlength="180" autocomplete="off">
+        <kbd>↵</kbd>
+        <button type="submit">Добавить　→</button>
+      </form>
+
+      <div class="list-head">
+        <b id="filterTitle">Все задачи</b>
+        <span id="shown">0</span>
+        <small>Сначала новые</small>
+      </div>
+      <div id="list"></div>
+      <footer>● Все изменения сохранены автоматически <span>Сделано с ♥ для твоего фокуса</span></footer>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
